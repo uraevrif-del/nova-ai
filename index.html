@@ -8,142 +8,57 @@
 <style>
 :root{--bg:#090b12;--panel:#10131d;--panel2:#151a27;--line:rgba(255,255,255,.085);--text:#f4f6ff;--muted:#9299ad;--accent:#8b7cff;--accent2:#39d6c5}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -15%,rgba(110,91,255,.18),transparent 40%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;height:100dvh;overflow:hidden}
-button,input{font:inherit}button{cursor:pointer;color:inherit}.app{height:100%;display:flex}.sidebar{width:270px;background:rgba(12,15,23,.88);border-right:1px solid var(--line);padding:22px 16px;display:flex;flex-direction:column;gap:22px;flex-shrink:0}.brand{display:flex;align-items:center;gap:11px;padding:2px 8px}.logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,#9a8cff,#4b40bc);display:grid;place-items:center;box-shadow:0 5px 25px #7664ff55}.logo svg{width:22px}.brand-name{font-weight:800;letter-spacing:1.6px;font-size:17px}.brand-sub{font-size:10px;color:var(--muted);letter-spacing:2px}.new-chat{border:1px solid #8275ff66;background:linear-gradient(120deg,#7464ed2b,#7464ed0d);padding:12px 14px;border-radius:12px;text-align:left;font-weight:650;display:flex;gap:10px;align-items:center}.new-chat:hover{background:#7464ed38}.side-label{color:#70788e;font-size:10px;letter-spacing:1.8px;font-weight:700;padding:0 9px}.history{display:flex;flex-direction:column;gap:5px}.history-item{padding:10px 11px;border-radius:9px;color:#b9bfd0;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}.history-item.active,.history-item:hover{background:#ffffff0b;color:white}.side-bottom{margin-top:auto;border-top:1px solid var(--line);padding:16px 8px 0;color:var(--muted);font-size:12px}.status{display:flex;align-items:center;gap:8px;margin-bottom:8px}.dot{width:7px;height:7px;border-radius:50%;background:#e6ad58;box-shadow:0 0 10px #e6ad5870}.main{flex:1;min-width:0;display:flex;flex-direction:column}.topbar{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px}.model{display:flex;align-items:center;gap:9px;font-weight:650}.model-mark{width:8px;height:8px;border-radius:50%;background:var(--accent2);box-shadow:0 0 12px #39d6c5}.top-actions{display:flex;gap:9px}.icon-btn{width:37px;height:37px;border:1px solid var(--line);background:#ffffff06;border-radius:11px;display:grid;place-items:center;color:#b8bfd0}.icon-btn:hover{background:#ffffff12}.content{flex:1;overflow:auto;display:flex;flex-direction:column;align-items:center;padding:35px 22px 24px}.welcome{width:min(760px,100%);margin:auto 0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:20px 0 35px}.orb{width:76px;height:76px;border-radius:25px;background:radial-gradient(circle at 30% 25%,#c2baff,#7768ef 48%,#342b8c);box-shadow:0 0 65px #7768ef4a, inset 0 1px 15px #ffffff66;display:grid;place-items:center;margin-bottom:25px}.orb svg{width:39px;height:39px}.eyebrow{font-size:11px;letter-spacing:3px;color:#a89eff;font-weight:700}.welcome h1{font-size:clamp(32px,5vw,48px);line-height:1.12;letter-spacing:-1.7px;margin:12px 0 12px}.gradient{background:linear-gradient(100deg,#b8adff,#7dceff);-webkit-background-clip:text;background-clip:text;color:transparent}.welcome p{color:var(--muted);max-width:490px;margin:0 0 30px}.suggestions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:min(620px,100%)}.suggestion{background:#ffffff07;border:1px solid var(--line);border-radius:13px;padding:14px;text-align:left;color:#d9dced;transition:.2s}.suggestion:hover{border-color:#887bff88;background:#887bff12;transform:translateY(-1px)}.suggestion strong{display:block;font-size:13px;margin-bottom:4px}.suggestion span{color:var(--muted);font-size:12px}.messages{width:min(780px,100%);display:flex;flex-direction:column;gap:22px;margin:0 auto}.message{display:flex;gap:12px;align-items:flex-start}.avatar{width:30px;height:30px;border-radius:10px;flex-shrink:0;display:grid;place-items:center;font-size:11px;font-weight:800}.avatar.ai{background:linear-gradient(135deg,#8878ff,#4d43b3)}.avatar.user{background:#263044;color:#dce4ff}.bubble{max-width:calc(100% - 45px);padding:4px 0;color:#e6e9f4;white-space:pre-wrap;overflow-wrap:anywhere}.message.user{flex-direction:row-reverse}.message.user .bubble{background:#171c2a;border:1px solid var(--line);padding:11px 14px;border-radius:15px 4px 15px 15px}.composer-wrap{padding:12px 22px max(20px,env(safe-area-inset-bottom));display:flex;justify-content:center}.composer{width:min(780px,100%);border:1px solid #ffffff20;background:rgba(19,23,35,.96);border-radius:18px;padding:11px 12px 9px;box-shadow:0 12px 50px #0005}.composer:focus-within{border-color:#887bff88;box-shadow:0 0 0 3px #887bff12,0 12px 50px #0005}.input-row{display:flex;align-items:flex-end;gap:10px}.prompt{flex:1;min-width:0;resize:none;max-height:150px;min-height:31px;background:transparent;border:0;outline:0;color:white;padding:5px 2px;font-size:15px;line-height:1.45}.prompt::placeholder{color:#747d93}.tool-row{display:flex;align-items:center;justify-content:space-between;margin-top:8px}.tools{display:flex;gap:6px}.tool{border:0;background:transparent;color:#8992a8;border-radius:9px;padding:7px 9px;font-size:12px;display:flex;align-items:center;gap:6px}.tool:hover{background:#ffffff0b;color:#e4e7f2}.send{width:35px;height:35px;border:0;border-radius:11px;background:linear-gradient(135deg,#9b8cff,#6858dc);display:grid;place-items:center;box-shadow:0 4px 16px #7664ff55}.send:disabled{opacity:.45;cursor:not-allowed}.disclaimer{text-align:center;color:#697187;font-size:10px;margin-top:9px}.mobile-menu{display:none}.file-name{font-size:11px;color:#a99eff;margin-top:6px;display:none}
-@media(max-width:700px){.sidebar{position:fixed;z-index:5;inset:0 auto 0 0;transform:translateX(-105%);transition:.25s;box-shadow:20px 0 50px #0008}.sidebar.open{transform:translateX(0)}.topbar{height:58px;padding:0 15px}.mobile-menu{display:grid}.content{padding:20px 16px}.welcome{padding:20px 0}.orb{width:65px;height:65px;margin-bottom:20px}.welcome h1{font-size:34px}.welcome p{font-size:13px}.suggestions{grid-template-columns:1fr}.suggestion{padding:12px}.composer-wrap{padding:8px 12px max(13px,env(safe-area-inset-bottom))}.composer{border-radius:16px}.tool span{display:none}.tool{padding:8px}.disclaimer{font-size:9px}.top-actions .share{display:none}}
+button,textarea{font:inherit}button{cursor:pointer;color:inherit}.app{height:100%;display:flex}.sidebar{width:270px;background:rgba(12,15,23,.88);border-right:1px solid var(--line);padding:22px 16px;display:flex;flex-direction:column;gap:22px;flex-shrink:0}.brand{display:flex;align-items:center;gap:11px;padding:2px 8px}.logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,#9a8cff,#4b40bc);display:grid;place-items:center;box-shadow:0 5px 25px #7664ff55}.brand-name{font-weight:800;letter-spacing:1.6px;font-size:17px}.brand-sub{font-size:10px;color:var(--muted);letter-spacing:2px}.new-chat{border:1px solid #8275ff66;background:linear-gradient(120deg,#7464ed2b,#7464ed0d);padding:12px 14px;border-radius:12px;text-align:left;font-weight:650}.side-label{color:#70788e;font-size:10px;letter-spacing:1.8px;font-weight:700;padding:0 9px}.side-bottom{margin-top:auto;border-top:1px solid var(--line);padding:16px 8px 0;color:var(--muted);font-size:12px}.status{display:flex;align-items:center;gap:8px;margin-bottom:8px}.dot{width:7px;height:7px;border-radius:50%;background:var(--accent2);box-shadow:0 0 10px #39d6c570}.main{flex:1;min-width:0;display:flex;flex-direction:column}.topbar{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px}.model{display:flex;align-items:center;gap:9px;font-weight:650}.model-mark{width:8px;height:8px;border-radius:50%;background:var(--accent2);box-shadow:0 0 12px #39d6c5}.icon-btn{width:37px;height:37px;border:1px solid var(--line);background:#ffffff06;border-radius:11px}.content{flex:1;overflow:auto;display:flex;flex-direction:column;align-items:center;padding:35px 22px 24px}.welcome{width:min(760px,100%);margin:auto 0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:20px 0 35px}.orb{width:76px;height:76px;border-radius:25px;background:radial-gradient(circle at 30% 25%,#c2baff,#7768ef 48%,#342b8c);box-shadow:0 0 65px #7768ef4a,inset 0 1px 15px #ffffff66;display:grid;place-items:center;margin-bottom:25px;font-size:34px}.eyebrow{font-size:11px;letter-spacing:3px;color:#a89eff;font-weight:700}.welcome h1{font-size:clamp(32px,5vw,48px);line-height:1.12;letter-spacing:-1.7px;margin:12px 0}.gradient{background:linear-gradient(100deg,#b8adff,#7dceff);-webkit-background-clip:text;background-clip:text;color:transparent}.welcome p{color:var(--muted);max-width:490px;margin:0 0 30px}.suggestions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:min(620px,100%)}.suggestion{background:#ffffff07;border:1px solid var(--line);border-radius:13px;padding:14px;text-align:left;color:#d9dced}.suggestion strong{display:block;font-size:13px;margin-bottom:4px}.suggestion span{color:var(--muted);font-size:12px}.messages{width:min(780px,100%);display:flex;flex-direction:column;gap:22px;margin:0 auto}.message{display:flex;gap:12px;align-items:flex-start}.avatar{width:30px;height:30px;border-radius:10px;flex-shrink:0;display:grid;place-items:center;font-size:11px;font-weight:800}.avatar.ai{background:linear-gradient(135deg,#8878ff,#4d43b3)}.avatar.user{background:#263044;color:#dce4ff}.bubble{max-width:calc(100% - 45px);padding:4px 0;color:#e6e9f4;white-space:pre-wrap;overflow-wrap:anywhere}.message.user{flex-direction:row-reverse}.message.user .bubble{background:#171c2a;border:1px solid var(--line);padding:11px 14px;border-radius:15px 4px 15px 15px}.composer-wrap{padding:12px 22px max(20px,env(safe-area-inset-bottom));display:flex;justify-content:center}.composer{width:min(780px,100%);border:1px solid #ffffff20;background:rgba(19,23,35,.96);border-radius:18px;padding:11px 12px 9px;box-shadow:0 12px 50px #0005}.composer:focus-within{border-color:#887bff88}.input-row{display:flex;align-items:flex-end;gap:10px}.prompt{flex:1;min-width:0;resize:none;max-height:150px;min-height:31px;background:transparent;border:0;outline:0;color:white;padding:5px 2px;font-size:15px;line-height:1.45}.prompt::placeholder{color:#747d93}.tool-row{display:flex;align-items:center;justify-content:space-between;margin-top:8px}.send{width:35px;height:35px;border:0;border-radius:11px;background:linear-gradient(135deg,#9b8cff,#6858dc);display:grid;place-items:center}.send:disabled{opacity:.45;cursor:not-allowed}.disclaimer{text-align:center;color:#697187;font-size:10px;margin-top:9px}.mobile-menu{display:none}
+@media(max-width:700px){.sidebar{position:fixed;z-index:5;inset:0 auto 0 0;transform:translateX(-105%);transition:.25s;box-shadow:20px 0 50px #0008}.sidebar.open{transform:translateX(0)}.topbar{height:58px;padding:0 15px}.mobile-menu{display:grid}.content{padding:20px 16px}.welcome{padding:20px 0}.orb{width:65px;height:65px;margin-bottom:20px}.welcome h1{font-size:34px}.welcome p{font-size:13px}.suggestions{grid-template-columns:1fr}.suggestion{padding:12px}.composer-wrap{padding:8px 12px max(13px,env(safe-area-inset-bottom))}.composer{border-radius:16px}}
 </style>
 </head>
 <body>
 <div class="app">
 <aside class="sidebar" id="sidebar">
-  <div class="brand"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M12 2.8 14.5 9.5 21.2 12 14.5 14.5 12 21.2 9.5 14.5 2.8 12 9.5 9.5 12 2.8Z"/><path d="m18.5 2 .8 2.7L22 5.5l-2.7.8-.8 2.7-.8-2.7-2.7-.8 2.7-.8.8-2.7Z"/></svg></div><div><div class="brand-name">NOVA AI</div><div class="brand-sub">INTELLIGENCE SYSTEM</div></div></div>
-  <button class="new-chat" id="newChat">＋ <span>Новый чат</span></button>
-  <div class="side-label">ИСТОРИЯ</div><div class="history" id="history"><div class="history-item active">Новый диалог</div></div>
-  <div class="side-bottom"><div class="status"><span class="dot" id="statusDot"></span><span id="statusText">Проверка подключения…</span></div><div id="statusDetail">Проверяем связь с NOVA AI API.</div></div>
+  <div class="brand"><div class="logo">✦</div><div><div class="brand-name">NOVA AI</div><div class="brand-sub">INTELLIGENCE SYSTEM</div></div></div>
+  <button class="new-chat" id="newChat">＋　Новый чат</button>
+  <div class="side-label">ВАШ ПОМОЩНИК</div>
+  <div class="side-bottom"><div class="status"><span class="dot"></span><span id="statusText">Проверка подключения…</span></div><div>NOVA AI · персональный ИИ-помощник</div></div>
 </aside>
 <main class="main">
-  <header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="icon-btn mobile-menu" id="menu" aria-label="Меню">☰</button><div class="model"><span class="model-mark"></span> NOVA Assistant <span style="color:#737b90;font-weight:400;font-size:12px">· AI</span></div></div><div class="top-actions"><button class="icon-btn share" id="share" title="Поделиться">↗</button><button class="icon-btn" id="info" title="О проекте">i</button></div></header>
-  <section class="content" id="content">
-    <div class="welcome" id="welcome"><div class="orb"><svg viewBox="0 0 48 48" fill="none" stroke="white" stroke-width="1.7"><path d="M24 5 29 19 43 24 29 29 24 43 19 29 5 24 19 19 24 5Z"/><path d="m36 4 2 6 6 2-6 2-2 6-2-6-6-2 6-2 2-6Z"/></svg></div><div class="eyebrow">ТВОЙ ИИ. ТВОИ ПРАВИЛА.</div><h1>Привет, это <span class="gradient">NOVA AI</span></h1><p>Помощник для идей, учёбы, творчества и работы. Напиши, с чего начнём.</p><div class="suggestions"><button class="suggestion" data-prompt="Объясни сложную тему простыми словами"><strong>✦ Объяснить тему</strong><span>Разберёмся даже со сложным</span></button><button class="suggestion" data-prompt="Помоги придумать идею для проекта"><strong>⌘ Придумать проект</strong><span>Идеи и план реализации</span></button><button class="suggestion" data-prompt="Помоги написать код для сайта"><strong>⌁ Написать код</strong><span>Сайты, программы и отладка</span></button><button class="suggestion" data-prompt="Составь план на сегодня"><strong>◷ Спланировать день</strong><span>Задачи и организация</span></button></div></div>
-    <div class="messages" id="messages" aria-live="polite"></div>
-  </section>
-  <div class="composer-wrap"><div class="composer"><div class="input-row"><textarea class="prompt" id="prompt" rows="1" placeholder="Спроси что-нибудь у NOVA..." aria-label="Сообщение"></textarea><button class="send" id="send" aria-label="Отправить" disabled><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="m5 12 14-7-4 14-3-6-7-1Z"/><path d="m12 13 7-8"/></svg></button></div><div class="tool-row"><div class="tools"><button class="tool" id="attach">＋ <span>Файл</span></button><button class="tool" id="voice">◉ <span>Голос</span></button><button class="tool" id="image">✧ <span>Изображение</span></button></div><span style="font-size:10px;color:#687187">NOVA AI</span></div><input type="file" id="fileInput" hidden multiple><div class="file-name" id="fileName"></div></div></div>
+<header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="icon-btn mobile-menu" id="menu">☰</button><div class="model"><span class="model-mark"></span> NOVA Assistant</div></div><button class="icon-btn" id="info" title="О проекте">i</button></header>
+<section class="content" id="content">
+<div class="welcome" id="welcome">
+<div class="orb">✦</div><div class="eyebrow">ТВОЙ ИИ. ТВОИ ПРАВИЛА.</div>
+<h1>Привет, это <span class="gradient">NOVA AI</span></h1>
+<p>Помощник для идей, учёбы, творчества и работы. Напиши, с чего начнём.</p>
+<div class="suggestions">
+<button class="suggestion" data-prompt="Объясни сложную тему простыми словами"><strong>✦ Объяснить тему</strong><span>Разберёмся даже со сложным</span></button>
+<button class="suggestion" data-prompt="Помоги придумать идею для проекта"><strong>⌘ Придумать проект</strong><span>Идеи и план реализации</span></button>
+<button class="suggestion" data-prompt="Помоги написать код для сайта"><strong>⌁ Написать код</strong><span>Сайты, программы и отладка</span></button>
+<button class="suggestion" data-prompt="Составь план на сегодня"><strong>◷ Спланировать день</strong><span>Задачи и организация</span></button>
+</div></div>
+<div class="messages" id="messages"></div>
+</section>
+<div class="composer-wrap"><div class="composer">
+<div class="input-row"><textarea class="prompt" id="prompt" rows="1" placeholder="Спроси что-нибудь у NOVA..." aria-label="Сообщение"></textarea><button class="send" id="send" aria-label="Отправить" disabled>➤</button></div>
+<div class="tool-row"><span style="font-size:11px;color:#8992a8">Ответы генерируются ИИ</span><span style="font-size:10px;color:#687187">NOVA AI</span></div>
+<div class="disclaimer">NOVA AI может допускать ошибки — проверяй важную информацию.</div>
+</div></div>
 </main></div>
 <script>
-const API_URL = 'https://nova-ai-api.uraev-rif.workers.dev';
-const $ = (s) => document.querySelector(s);
-const promptBox = $('#prompt');
-const messagesBox = $('#messages');
-const welcome = $('#welcome');
-const conversation = [];
-let busy = false;
-
-function addMessage(text, who) {
-  welcome.style.display = 'none';
-  const row = document.createElement('div');
-  row.className = 'message ' + (who === 'user' ? 'user' : '');
-  const avatar = document.createElement('div');
-  avatar.className = 'avatar ' + (who === 'user' ? 'user' : 'ai');
-  avatar.textContent = who === 'user' ? 'YOU' : 'N';
-  const bubble = document.createElement('div');
-  bubble.className = 'bubble';
-  bubble.textContent = text;
-  row.append(avatar, bubble);
-  messagesBox.append(row);
-  $('#content').scrollTop = $('#content').scrollHeight;
-  return bubble;
-}
-
-async function checkApi() {
-  try {
-    const response = await fetch(API_URL + '/health');
-    const data = await response.json();
-    if (response.ok && data.ok) {
-      $('#statusText').textContent = 'API подключён';
-      $('#statusDetail').textContent = 'NOVA AI готова отвечать.';
-      $('#statusDot').style.background = '#39d6c5';
-    } else {
-      $('#statusText').textContent = 'Нужна настройка';
-      $('#statusDetail').textContent = data.message || 'Проверь AI binding в Cloudflare.';
-    }
-  } catch {
-    $('#statusText').textContent = 'Сервер недоступен';
-    $('#statusDetail').textContent = 'Проверь адрес Worker и публикацию сервера.';
-  }
-}
-
-async function send(text) {
-  const value = (text || promptBox.value).trim();
-  if (!value || busy) return;
-  addMessage(value, 'user');
-  conversation.push({ role: 'user', content: value });
-  promptBox.value = '';
-  resize();
-  $('#send').disabled = true;
-  busy = true;
-  const answerBubble = addMessage('NOVA думает…', 'ai');
-  try {
-    const response = await fetch(API_URL + '/chat', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ messages: conversation.slice(-12) })
-    });
-    const data = await response.json().catch(() => ({}));
-    if (!response.ok) throw new Error(data.error || 'Ошибка сервера (' + response.status + ').');
-    if (!data.reply) throw new Error('Сервер вернул пустой ответ.');
-    answerBubble.textContent = data.reply;
-    conversation.push({ role: 'assistant', content: data.reply });
-  } catch (error) {
-    answerBubble.textContent = 'Не получилось получить ответ: ' + error.message;
-    conversation.pop();
-  } finally {
-    busy = false;
-    $('#send').disabled = !promptBox.value.trim();
-    $('#content').scrollTop = $('#content').scrollHeight;
-  }
-}
-
-function resize() {
-  promptBox.style.height = 'auto';
-  promptBox.style.height = Math.min(promptBox.scrollHeight, 150) + 'px';
-}
-promptBox.addEventListener('input', () => { $('#send').disabled = !promptBox.value.trim() || busy; resize(); });
-promptBox.addEventListener('keydown', (event) => {
-  if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); send(); }
-});
-$('#send').onclick = () => send();
-$('#newChat').onclick = () => {
-  messagesBox.innerHTML = '';
-  conversation.length = 0;
-  welcome.style.display = 'flex';
-  $('#history').innerHTML = '<div class="history-item active">Новый диалог</div>';
-  promptBox.focus();
-  $('#sidebar').classList.remove('open');
-};
-document.querySelectorAll('[data-prompt]').forEach((button) => button.onclick = () => send(button.dataset.prompt));
-$('#menu').onclick = () => $('#sidebar').classList.toggle('open');
-$('#info').onclick = () => alert('NOVA AI — твой ИИ-проект. Текстовый чат работает через защищённый Cloudflare Worker.');
-$('#share').onclick = async () => {
-  try {
-    if (navigator.share) await navigator.share({ title: 'NOVA AI', text: 'Попробуй NOVA AI', url: location.href });
-    else { await navigator.clipboard.writeText(location.href); alert('Ссылка скопирована'); }
-  } catch {}
-};
-$('#attach').onclick = () => alert('Загрузка файлов пока не подключена. Сейчас доступен текстовый чат.');
-$('#fileInput').onchange = (event) => {
-  const files = [...event.target.files];
-  if (files.length) { $('#fileName').style.display = 'block'; $('#fileName').textContent = 'Выбрано: ' + files.map((file) => file.name).join(', ') + ' · отправка файлов пока не подключена'; }
-};
-$('#image').onclick = () => alert('Генерация изображений пока не подключена.');
-$('#voice').onclick = () => {
-  const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!Recognition) { alert('Голосовой ввод не поддерживается этим браузером. Можно использовать диктовку клавиатуры iPhone.'); return; }
-  const recognition = new Recognition();
-  recognition.lang = 'ru-RU';
-  recognition.onresult = (event) => { promptBox.value += (promptBox.value ? ' ' : '') + event.results[0][0].transcript; resize(); $('#send').disabled = !busy; };
-  recognition.onerror = () => alert('Не удалось распознать речь. Проверь разрешение на микрофон.');
-  recognition.start();
-};
+const API_URL='https://nova-ai-api.uraev-rif.workers.dev';
+const $=s=>document.querySelector(s),promptBox=$('#prompt'),messagesEl=$('#messages'),welcome=$('#welcome');
+let conversation=[],busy=false;
+function addMessage(text,who){welcome.style.display='none';const row=document.createElement('div');row.className='message '+(who==='user'?'user':'');const avatar=document.createElement('div');avatar.className='avatar '+(who==='user'?'user':'ai');avatar.textContent=who==='user'?'YOU':'N';const bubble=document.createElement('div');bubble.className='bubble';bubble.textContent=text;row.append(avatar,bubble);messagesEl.append(row);$('#content').scrollTop=$('#content').scrollHeight;return bubble}
+function resize(){promptBox.style.height='auto';promptBox.style.height=Math.min(promptBox.scrollHeight,150)+'px'}
+async function checkApi(){try{const r=await fetch(API_URL+'/health');const d=await r.json();$('#statusText').textContent=d.ok?'Подключено':'Сервер недоступен'}catch(e){$('#statusText').textContent='Нет соединения'}}
+async function send(text){const value=(text||promptBox.value).trim();if(!value||busy)return;addMessage(value,'user');conversation.push({role:'user',content:value});promptBox.value='';resize();busy=true;$('#send').disabled=true;const waiting=addMessage('NOVA думает…','ai');
+try{const response=await fetch(API_URL+'/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:conversation})});let data;try{data=await response.json()}catch{throw new Error('Сервер вернул некорректный ответ')}if(!response.ok)throw new Error(data.detail||data.error||('Ошибка сервера: '+response.status));if(typeof data.reply!=='string'||!data.reply.trim())throw new Error('Модель не вернула ответ');waiting.textContent=data.reply;conversation.push({role:'assistant',content:data.reply})}
+catch(error){waiting.textContent='Не удалось получить ответ: '+error.message+'\nПопробуй отправить сообщение ещё раз.';conversation.pop()}
+finally{busy=false;$('#send').disabled=!promptBox.value.trim();$('#content').scrollTop=$('#content').scrollHeight}}
+promptBox.addEventListener('input',()=>{$('#send').disabled=!promptBox.value.trim()||busy;resize()});
+promptBox.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
+$('#send').onclick=()=>send();
+$('#newChat').onclick=()=>{conversation=[];messagesEl.innerHTML='';welcome.style.display='flex';promptBox.value='';resize();$('#send').disabled=true;$('#sidebar').classList.remove('open');promptBox.focus()};
+document.querySelectorAll('[data-prompt]').forEach(b=>b.onclick=()=>send(b.dataset.prompt));
+$('#menu').onclick=()=>$('#sidebar').classList.toggle('open');
+$('#info').onclick=()=>alert('NOVA AI — твой собственный ИИ-проект. Чат подключён к серверу NOVA AI.');
 checkApi();
 </script>
-</body>
-</html>
+</body></html>
